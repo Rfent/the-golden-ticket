@@ -4,7 +4,7 @@ import useInventory from './hooks/useInventory'
 
 
 function App() {
-  const {itemName, remaining, soldOut, loading, serviceError, buy, get_inventory} = useInventory()
+  const {itemName, remaining, success, soldOut, loading, serviceError, buy, get_inventory} = useInventory()
 
   useEffect(() => {
     get_inventory()
@@ -19,6 +19,7 @@ function App() {
         <h2>{remaining.toString()}</h2>
         {soldOut.isSoldOut ? <p>{soldOut.message}</p> : 
         <button disabled = {loading} onClick={() => buy()}>{loading ? "Loading" : "Buy Now"}</button>}
+        {success.isSucessful && <p>{success.message}</p>}
       </>
       }
     </div>

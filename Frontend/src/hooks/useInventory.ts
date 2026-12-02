@@ -11,10 +11,16 @@ type ServiceErrorType = {
     message: string
 }
 
+type SucessType = {
+    message: string,
+    isSucessful: boolean
+}
+
 export default function useInventory() {
     const [itemName, setItemName] = useState<string>("")
     const [remaining, setRemaining] = useState<number>(0)
     const [loading, setLoading] = useState<boolean>(false)
+    const [success, setSucess] = useState<SucessType>({isSucessful: false, message: ""})
     const [soldOut, setSoldOut] = useState<SoldOutType>({isSoldOut: false, message: ""})
     const [serviceError, setServiveError] = useState<ServiceErrorType>({hasServiceError: false, message: ""})
 
@@ -43,6 +49,7 @@ export default function useInventory() {
 
     const buy = async () => {
         setLoading(true)
+        setSucess({isSucessful: false, message: "" })
         try {
             const responce = await postBuy()
 
@@ -54,10 +61,15 @@ export default function useInventory() {
 
             setRemaining(data.remaining)
             if (data.remaining <= 0) {
-                setSoldOut({isSoldOut: true, message: "Sold out"})
+                // sold out as a result of current buy
+                setSoldOut({isSoldOut: true, message: "Sold out."})
             }
-            if (!data.success) {
-                setSoldOut({isSoldOut: true, message: "Perchace failed! The item is sold out"})
+            if (data.remaining <= 0 && !data.success) {
+                // sold out while current buy was processing
+                setSoldOut({isSoldOut: true, message: "Perchace failed! The item is sold out."})
+            }
+            if (data.success) {
+                setSucess({isSucessful: true, message: "Congratulations you have sucessfully perchaced 1 ticket" })
             }
         } catch (error) {
             console.error(`Buy request failed: ${error}`)
@@ -66,5 +78,5 @@ export default function useInventory() {
             setLoading(false)
         }
     }
-    return {itemName, remaining, loading, soldOut, serviceError, get_inventory, buy}
+    return {itemName, remaining, loading, success, soldOut, serviceError, get_inventory, buy}
 }

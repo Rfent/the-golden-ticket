@@ -6,12 +6,14 @@ cd Backend
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
+uvicorn main:app --reload
 
 
 FRONTEND - terminal
 From the project root run the following commands
 cd Frontend
 npm install
+npm run dev
 
 
 TO RUN THE PROJECT

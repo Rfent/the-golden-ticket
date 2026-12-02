@@ -23,3 +23,11 @@ For example we could use an UPDATE statement with a WHERE condition to check if 
 We could then check if any rows were updated and if none were the ticket purchace failed.
 
 This would mean concurrency control is on the database allowing multiple backend workers to safely process purchase request without risking a negative ticket number.
+
+
+KNOWN LIMITATIONS
+Using an in memory variable to store the remaining number of tickets is not the best solution it restricts us from handing lots of requests efficently. It also introduces a continuity issue. If we update the python code the total number of tickets reset.
+
+I would like to add an SQL database for storing the remaing ticket numbers but also a buy queue to keep track of orders that have not yet been handled allowing us to add an order id so we can restrict multiple copies of the same order.
+
+I would like to expand the responces from the backend to include more intuitive HTTP responce status codes.
