@@ -12,7 +12,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-tickets = 5
+tickets = 100
 itemName = "Golden Ticket"
 inventory_lock = threading.Lock()
 
